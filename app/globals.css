@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --red: #E8210A;
+  --red-bright: #FF3520;
+  --red-dark: #B01A08;
+  --white: #F5F0EB;
+  --off-white: #EDE8E2;
+  --gray-light: #C8C2BA;
+  --gray-mid: #8A8480;
+  --gray-dark: #3A3632;
+  --black: #0E0C0B;
+  --surface: #F0EBE4;
+  --surface-dark: #1A1714;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  cursor: none;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--white);
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, opacity 0.2s;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--red); }
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-family: 'DM Mono', monospace;
+}
+
+.red-line {
+  display: inline-block;
+  width: 40px;
+  height: 3px;
+  background: var(--red);
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* Grid overlay effect */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(232,33,10,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,33,10,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Glass panels */
+.glass {
+  background: rgba(245,240,235,0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(245,240,235,0.08);
+}
+
+.glass-red {
+  background: rgba(232,33,10,0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(232,33,10,0.2);
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* Clip paths for Mirror's Edge angular cuts */
+.clip-angle {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), calc(100% - 32px) 100%, 0 100%);
+}
+
+.clip-angle-reverse {
+  clip-path: polygon(32px 0, 100% 0, 100% 100%, 0 100%, 0 32px);
+}
+
+/* Animated underline */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.3s ease;
+}
+.hover-underline:hover::after { width: 100%; }
+
+/* Section transitions */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  opacity: 0.4;
+}
