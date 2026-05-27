@@ -5,6 +5,14 @@ import { motion, useInView } from "framer-motion";
 const projects = [
   {
     id: "01",
+    title: "Zapply — AI Job Platform",
+    category: "Next.js · AI · Supabase · Browser Extension",
+    description: "AI-accelerated job portal with intelligent matching and application tracking. Includes an AI resume builder with live preview and PDF export, plus a browser extension that auto-fills job application forms across major job boards by parsing the user's profile in real time.",
+    tech: ["Next.js", "TypeScript", "Framer Motion", "Supabase", "PostgreSQL", "Browser Extension", "AI Integration"],
+    featured: true,
+  },
+  {
+    id: "02",
     title: "Real-Time Collaboration Platform",
     category: "Full Stack · React · WebSockets",
     description: "A live task management and messaging platform built with React, WebSockets, and Redux Toolkit. Features real-time updates, in-app notifications, user presence indicators, and multi-room chat.",
@@ -12,7 +20,7 @@ const projects = [
     featured: true,
   },
   {
-    id: "02",
+    id: "03",
     title: "SSR E-Commerce Storefront",
     category: "Next.js · Performance · SEO",
     description: "High-performance storefront built with Next.js leveraging SSR and SSG for sub-second load times. Integrated Google OAuth, cart state management, and dynamic product pages with perfect Lighthouse scores.",
@@ -20,7 +28,7 @@ const projects = [
     featured: true,
   },
   {
-    id: "03",
+    id: "04",
     title: "Analytics Dashboard",
     category: "Data Visualization · Chart.js",
     description: "Interactive analytics dashboard with Chart.js visualizations, real-time data updates via WebSockets, user activity tracking, and Firebase Cloud Functions for event-driven data pipelines.",
@@ -28,7 +36,7 @@ const projects = [
     featured: false,
   },
   {
-    id: "04",
+    id: "05",
     title: "EdTech Learning Platform",
     category: "React · Modules · API Integration",
     description: "Key modules for Cudy Technologies' platform — Study Planner, Dispute Resolution System, and Voucher System. Focused on performance, UI consistency, and API integration across multiple teams.",

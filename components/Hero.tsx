@@ -155,7 +155,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div variants={item} style={{ display: "flex", gap: "2.5rem", marginTop: "4rem" }}>
-            {[["5+", "Years Experience"], ["3", "Companies"], ["10+", "Projects Shipped"]].map(([num, label]) => (
+            {[["5+", "Years Experience"], ["5", "Companies"], ["10+", "Projects Shipped"]].map(([num, label]) => (
               <div key={label}>
                 <div style={{ fontSize: "clamp(28px, 4vw, 48px)", fontFamily: "var(--font-barlow)", fontWeight: 800, color: "var(--white)", lineHeight: 1 }}>{num}</div>
                 <div style={{ fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--gray-mid)", marginTop: "4px" }}>{label}</div>
