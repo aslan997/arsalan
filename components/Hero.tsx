@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 
 function GridCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -14,9 +14,11 @@ function GridCanvas() {
     }
     let raf: number;
     const draw = () => {
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       // Grid lines
-      ctx.strokeStyle = "rgba(232,33,10,0.04)"; ctx.lineWidth = 1;
+      ctx.strokeStyle = isLight ? "rgba(232,33,10,0.07)" : "rgba(232,33,10,0.04)";
+      ctx.lineWidth = 1;
       for (let x = 0; x < canvas.width; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
       for (let y = 0; y < canvas.height; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke(); }
       // Particles
@@ -25,7 +27,8 @@ function GridCanvas() {
         if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
         if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
         ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(232,33,10,${p.alpha})`; ctx.fill();
+        const pAlpha = isLight ? p.alpha * 0.7 : p.alpha;
+        ctx.fillStyle = `rgba(232,33,10,${pAlpha})`; ctx.fill();
       });
       // Connect nearby particles
       for (let i = 0; i < particles.length; i++) {
@@ -34,7 +37,8 @@ function GridCanvas() {
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 120) {
             ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(232,33,10,${0.08 * (1 - dist / 120)})`; ctx.lineWidth = 0.5; ctx.stroke();
+            const lineAlpha = isLight ? 0.1 * (1 - dist / 120) : 0.08 * (1 - dist / 120);
+            ctx.strokeStyle = `rgba(232,33,10,${lineAlpha})`; ctx.lineWidth = 0.5; ctx.stroke();
           }
         }
       }
@@ -49,12 +53,6 @@ function GridCanvas() {
 }
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-
   const stagger = { animate: { transition: { staggerChildren: 0.1 } } };
   const item = {
     initial: { opacity: 0, y: 40 },
@@ -62,11 +60,11 @@ export default function Hero() {
   };
 
   return (
-    <section ref={ref} id="hero" style={{ position: "relative", height: "100vh", display: "flex", alignItems: "center", overflow: "hidden", background: "var(--black)" }}>
+    <section id="hero" style={{ position: "relative", height: "100vh", display: "flex", alignItems: "center", overflow: "hidden", background: "var(--black)" }}>
       <GridCanvas />
 
-      {/* Diagonal red accent */}
-      <motion.div style={{ position: "absolute", top: 0, right: 0, width: "40vw", height: "100%", zIndex: 2, y }}>
+      {/* Right accent geometry */}
+      <div style={{ position: "absolute", top: 0, right: 0, width: "40vw", height: "100%", zIndex: 2 }}>
         <div style={{
           position: "absolute", top: 0, right: 0, width: "100%", height: "100%",
           background: "linear-gradient(135deg, transparent 40%, rgba(232,33,10,0.06) 100%)",
@@ -79,19 +77,19 @@ export default function Hero() {
         <div style={{
           position: "absolute", top: "50%", right: "15%", transform: "translateY(-50%)",
           width: "180px", height: "180px",
-          border: "1px solid rgba(232,33,10,0.15)",
+          border: "1px solid var(--red-border)",
           clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)",
         }} />
         <div style={{
           position: "absolute", top: "50%", right: "15%", transform: "translateY(-50%)",
           width: "120px", height: "120px",
-          border: "1px solid rgba(232,33,10,0.25)",
+          border: "1px solid var(--red-border-strong)",
           clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)",
         }} />
-      </motion.div>
+      </div>
 
       {/* Main content */}
-      <motion.div style={{ position: "relative", zIndex: 3, padding: "0 8vw", y: textY, opacity }}>
+      <motion.div style={{ position: "relative", zIndex: 3, padding: "0 8vw" }}>
         <motion.div variants={stagger} initial="initial" animate="animate">
           <motion.div variants={item} style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "1.5rem" }}>
             <div style={{ width: "40px", height: "2px", background: "var(--red)" }} />
@@ -104,7 +102,7 @@ export default function Hero() {
           }}>
             <span style={{ display: "block", fontSize: "clamp(64px, 11vw, 160px)", color: "var(--white)", letterSpacing: "-0.01em" }}>Muhammad</span>
             <span style={{ display: "block", fontSize: "clamp(64px, 11vw, 160px)", letterSpacing: "-0.01em" }}>
-              <span style={{ color: "transparent", WebkitTextStroke: "1.5px rgba(245,240,235,0.3)" }}>Arsalan</span>
+              <span style={{ color: "transparent", WebkitTextStroke: "1.5px var(--gray-dark)" }}>Arsalan</span>
             </span>
             <span style={{ display: "block", fontSize: "clamp(64px, 11vw, 160px)", color: "var(--red)", letterSpacing: "-0.01em" }}>Ishaq</span>
           </motion.h1>
@@ -123,10 +121,10 @@ export default function Hero() {
               whileTap={{ scale: 0.97 }}
               onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
               style={{
-                background: "var(--red)", color: "var(--white)", border: "none", cursor: "none",
+                background: "var(--red)", color: "#F5F0EB", border: "none", cursor: "none",
                 padding: "14px 32px", fontSize: "12px", letterSpacing: "0.2em",
                 fontFamily: "var(--font-barlow)", fontWeight: 700, textTransform: "uppercase",
-                clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%)",
+                borderRadius: "8px",
                 display: "flex", alignItems: "center", gap: "10px",
               }}
             >
@@ -140,13 +138,16 @@ export default function Hero() {
               href="mailto:aslanisaq997@gmail.com"
               whileHover={{ scale: 1.03 }}
               style={{
-                background: "transparent", color: "var(--white)", border: "1px solid rgba(245,240,235,0.2)",
+                background: "var(--card-bg)",
+                backdropFilter: "blur(var(--card-backdrop))",
+                color: "var(--white)", border: "1px solid var(--card-border)",
                 padding: "13px 32px", fontSize: "12px", letterSpacing: "0.2em",
                 fontFamily: "var(--font-barlow)", fontWeight: 700, textTransform: "uppercase",
                 textDecoration: "none",
-                clipPath: "polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px)",
+                borderRadius: "8px",
                 display: "flex", alignItems: "center", gap: "10px",
-                transition: "border-color 0.3s",
+                transition: "background 0.3s, border-color 0.3s",
+                boxShadow: "var(--card-shadow)",
               }}
             >
               Get In Touch
@@ -176,7 +177,6 @@ export default function Hero() {
           transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
           style={{ width: "1px", height: "48px", background: "linear-gradient(to bottom, var(--red), transparent)" }}
         />
-        <span style={{ fontSize: "10px", letterSpacing: "0.2em", color: "var(--gray-mid)", textTransform: "uppercase", writingMode: "vertical-rl" }}>Scroll</span>
       </motion.div>
     </section>
   );

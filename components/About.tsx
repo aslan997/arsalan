@@ -14,7 +14,7 @@ export default function About() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" ref={ref} style={{ padding: "120px 8vw", position: "relative", background: "var(--black)" }}>
+    <section id="about" ref={ref} style={{ padding: "120px 8vw", position: "relative", background: "var(--black)", transition: "background-color 0.3s ease" }}>
       <div style={{ position: "absolute", left: 0, top: "50%", width: "3px", height: "40%", background: "var(--red)", transform: "translateY(-50%)", opacity: 0.6 }} />
 
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "center", maxWidth: "1200px" }}>
@@ -29,7 +29,7 @@ export default function About() {
             <span className="section-label">About Me</span>
           </div>
 
-          <h2 style={{ fontSize: "clamp(40px, 5vw, 72px)", lineHeight: 0.95, marginBottom: "1.5rem", fontFamily: "var(--font-barlow)", textTransform: "uppercase", fontWeight: 800 }}>
+          <h2 style={{ fontSize: "clamp(40px, 5vw, 72px)", lineHeight: 0.95, marginBottom: "1.5rem", fontFamily: "var(--font-barlow)", textTransform: "uppercase", fontWeight: 800, color: "var(--white)" }}>
             Building the<br />
             <span style={{ color: "var(--red)" }}>Future</span><br />
             of the Web
@@ -43,13 +43,13 @@ export default function About() {
           </p>
 
           <div style={{ marginTop: "2.5rem", display: "flex", gap: "1rem" }}>
-            <div style={{ padding: "12px 24px", border: "1px solid rgba(232,33,10,0.3)", clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%)" }}>
-              <div style={{ fontSize: "10px", letterSpacing: "0.2em", color: "var(--gray-mid)", textTransform: "uppercase" }}>Location</div>
-              <div style={{ fontSize: "14px", fontWeight: 500, marginTop: "4px" }}>Rawalpindi, Pakistan</div>
+            <div style={{ padding: "12px 24px", border: "1px solid var(--red-border-strong)", borderRadius: "8px", background: "var(--card-bg)", backdropFilter: "blur(var(--card-backdrop))", boxShadow: "var(--card-shadow)" }}>
+              <div style={{ fontSize: "10px", letterSpacing: "0.2em", color: "var(--gray-mid)", textTransform: "uppercase", fontFamily: "var(--font-dm-mono)" }}>Location</div>
+              <div style={{ fontSize: "14px", fontWeight: 500, marginTop: "4px", color: "var(--white)" }}>Rawalpindi, Pakistan</div>
             </div>
-            <div style={{ padding: "12px 24px", border: "1px solid rgba(232,33,10,0.3)", clipPath: "polygon(8px 0, 100% 0, 100% 100%, 0 100%, 0 8px)" }}>
-              <div style={{ fontSize: "10px", letterSpacing: "0.2em", color: "var(--gray-mid)", textTransform: "uppercase" }}>Education</div>
-              <div style={{ fontSize: "14px", fontWeight: 500, marginTop: "4px" }}>BSCS — Bahria University</div>
+            <div style={{ padding: "12px 24px", border: "1px solid var(--red-border-strong)", borderRadius: "8px", background: "var(--card-bg)", backdropFilter: "blur(var(--card-backdrop))", boxShadow: "var(--card-shadow)" }}>
+              <div style={{ fontSize: "10px", letterSpacing: "0.2em", color: "var(--gray-mid)", textTransform: "uppercase", fontFamily: "var(--font-dm-mono)" }}>Education</div>
+              <div style={{ fontSize: "14px", fontWeight: 500, marginTop: "4px", color: "var(--white)" }}>BSCS — Bahria University</div>
             </div>
           </div>
         </motion.div>
@@ -67,15 +67,15 @@ export default function About() {
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3 + i * 0.1, duration: 0.6, ease: "easeOut" as const }}
-              whileHover={{ y: -4, borderColor: "rgba(232,33,10,0.4)" }}
+              whileHover={{ y: -4 }}
               style={{
                 padding: "1.5rem",
-                background: "rgba(245,240,235,0.03)",
-                border: "1px solid rgba(245,240,235,0.06)",
-                transition: "border-color 0.3s",
-                clipPath: i % 2 === 0
-                  ? "polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%)"
-                  : "polygon(12px 0, 100% 0, 100% 100%, 0 100%, 0 12px)",
+                background: "var(--card-bg)",
+                backdropFilter: "blur(var(--card-backdrop))",
+                border: "1px solid var(--card-border)",
+                borderRadius: "12px",
+                boxShadow: "var(--card-shadow)",
+                transition: "border-color 0.3s, box-shadow 0.3s",
               }}
             >
               <div style={{ fontSize: "24px", marginBottom: "0.75rem" }}>{t.icon}</div>

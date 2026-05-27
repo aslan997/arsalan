@@ -50,8 +50,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Prevent flash of wrong theme on load */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('theme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -68,11 +74,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               knowsAbout: ["React.js", "Next.js", "TypeScript", "WebSockets", "Redux Toolkit", "GraphQL"],
               alumniOf: { "@type": "CollegeOrUniversity", name: "Bahria University" },
               worksFor: { "@type": "Organization", name: "Softlinks FZCO" },
+              sameAs: [
+                "https://www.linkedin.com/in/muhammad-arslan-ishaq-81659b155/",
+                "https://github.com/aslan997",
+              ],
             }),
           }}
         />
       </head>
-      <body style={{ fontFamily: "'DM Sans', sans-serif" }}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

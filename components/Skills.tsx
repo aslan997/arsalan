@@ -44,18 +44,18 @@ function SkillBar({ name, level, delay }: { name: string; level: number; delay: 
         <span style={{ fontSize: "13px", fontFamily: "var(--font-dm-sans)", color: "var(--gray-light)" }}>{name}</span>
         <span style={{ fontSize: "11px", fontFamily: "var(--font-dm-mono)", color: "var(--red)" }}>{level}%</span>
       </div>
-      <div style={{ height: "3px", background: "rgba(245,240,235,0.06)", position: "relative" }}>
+      <div style={{ height: "3px", background: "var(--divider-color)", position: "relative", borderRadius: "2px" }}>
         <motion.div
           initial={{ width: 0 }}
           animate={inView ? { width: `${level}%` } : {}}
           transition={{ duration: 1.2, delay, ease: "easeOut" as const }}
-          style={{ position: "absolute", inset: 0, background: "var(--red)", transformOrigin: "left" }}
+          style={{ position: "absolute", inset: 0, background: "var(--red)", transformOrigin: "left", borderRadius: "2px" }}
         />
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: [0, 1, 0] } : {}}
           transition={{ duration: 0.4, delay: delay + 1, repeat: 0 }}
-          style={{ position: "absolute", right: `${100 - level}%`, top: "-3px", width: "6px", height: "9px", background: "var(--white)" }}
+          style={{ position: "absolute", right: `${100 - level}%`, top: "-3px", width: "6px", height: "9px", background: "var(--white)", borderRadius: "1px" }}
         />
       </div>
     </div>
@@ -67,7 +67,7 @@ export default function Skills() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="skills" ref={ref} style={{ padding: "120px 8vw", background: "rgba(245,240,235,0.02)", position: "relative" }}>
+    <section id="skills" ref={ref} style={{ padding: "120px 8vw", background: "var(--section-alt)", position: "relative", transition: "background-color 0.3s ease" }}>
       <div className="section-divider" style={{ position: "absolute", top: 0, left: 0, right: 0 }} />
 
       <motion.div
@@ -80,7 +80,7 @@ export default function Skills() {
           <div style={{ width: "40px", height: "2px", background: "var(--red)" }} />
           <span className="section-label">Technical Arsenal</span>
         </div>
-        <h2 style={{ fontSize: "clamp(36px, 5vw, 64px)", fontFamily: "var(--font-barlow)", fontWeight: 800, textTransform: "uppercase", lineHeight: 1 }}>
+        <h2 style={{ fontSize: "clamp(36px, 5vw, 64px)", fontFamily: "var(--font-barlow)", fontWeight: 800, textTransform: "uppercase", lineHeight: 1, color: "var(--white)" }}>
           Skills &amp; <span style={{ color: "var(--red)" }}>Expertise</span>
         </h2>
       </motion.div>
@@ -93,7 +93,7 @@ export default function Skills() {
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: gi * 0.1, duration: 0.7, ease: "easeOut" as const }}
           >
-            <div style={{ marginBottom: "1.5rem", paddingBottom: "0.75rem", borderBottom: "1px solid rgba(232,33,10,0.3)" }}>
+            <div style={{ marginBottom: "1.5rem", paddingBottom: "0.75rem", borderBottom: "1px solid var(--red-border-strong)" }}>
               <span style={{ fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "var(--red)", fontFamily: "var(--font-dm-mono)" }}>
                 {group.category}
               </span>
@@ -115,12 +115,14 @@ export default function Skills() {
         {tags.map((tag) => (
           <motion.span
             key={tag}
-            whileHover={{ background: "rgba(232,33,10,0.15)", borderColor: "rgba(232,33,10,0.5)" }}
+            whileHover={{ background: "var(--red-surface)", borderColor: "var(--red-border)" }}
             style={{
               padding: "6px 16px",
-              border: "1px solid rgba(245,240,235,0.1)",
+              border: "1px solid var(--card-border)",
+              borderRadius: "20px",
               fontSize: "11px", letterSpacing: "0.1em", textTransform: "uppercase",
               fontFamily: "var(--font-dm-mono)", color: "var(--gray-mid)",
+              background: "var(--tag-bg)",
               transition: "all 0.2s",
               cursor: "default",
             }}

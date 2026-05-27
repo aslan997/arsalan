@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Sun, Moon } from "lucide-react";
 
 const links = ["About", "Skills", "Experience", "Projects", "Contact"];
 
@@ -8,12 +9,24 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll);
+
+    const saved = localStorage.getItem("theme") as "dark" | "light" | null;
+    if (saved) setTheme(saved);
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    setTheme(next);
+  };
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id.toLowerCase());
@@ -29,10 +42,10 @@ export default function Navbar() {
         style={{
           position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
           padding: "0 2rem",
-          background: scrolled ? "rgba(14,12,11,0.92)" : "transparent",
+          background: scrolled ? "var(--nav-bg-scrolled)" : "transparent",
           backdropFilter: scrolled ? "blur(20px)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(232,33,10,0.15)" : "none",
-          transition: "all 0.4s ease",
+          borderBottom: scrolled ? "1px solid var(--divider-color)" : "none",
+          transition: "background 0.4s ease, border-color 0.4s ease, backdrop-filter 0.4s ease",
           display: "flex", alignItems: "center", justifyContent: "space-between",
           height: "64px",
         }}
@@ -46,14 +59,13 @@ export default function Navbar() {
             width: "32px", height: "32px",
             background: "var(--red)",
             clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)",
-            display: "flex", alignItems: "center", justifyContent: "center",
           }} />
-          <span style={{ fontFamily: "var(--font-barlow)", fontWeight: 700, fontSize: "18px", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+          <span style={{ fontFamily: "var(--font-barlow)", fontWeight: 700, fontSize: "18px", letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--white)" }}>
             MAI
           </span>
         </motion.div>
 
-        <div style={{ display: "flex", gap: "2rem", alignItems: "center" }}>
+        <div style={{ display: "flex", gap: "1.75rem", alignItems: "center" }}>
           {links.map((link) => (
             <motion.button
               key={link}
@@ -72,6 +84,39 @@ export default function Navbar() {
               {link}
             </motion.button>
           ))}
+
+          <motion.button
+            onClick={toggleTheme}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
+            aria-label="Toggle theme"
+            style={{
+              background: "var(--card-bg)",
+              backdropFilter: "blur(var(--card-backdrop))",
+              border: "1px solid var(--card-border)",
+              borderRadius: "8px",
+              boxShadow: "var(--card-shadow)",
+              padding: "7px 9px",
+              cursor: "none",
+              color: "var(--gray-light)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              transition: "background 0.25s, border-color 0.25s",
+            }}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ opacity: 0, rotate: -30, scale: 0.7 }}
+                animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                exit={{ opacity: 0, rotate: 30, scale: 0.7 }}
+                transition={{ duration: 0.2 }}
+                style={{ display: "flex" }}
+              >
+                {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+              </motion.span>
+            </AnimatePresence>
+          </motion.button>
+
           <motion.a
             href="mailto:aslanisaq997@gmail.com"
             whileHover={{ scale: 1.04 }}
@@ -79,11 +124,11 @@ export default function Navbar() {
             style={{
               padding: "8px 20px",
               background: "var(--red)",
-              color: "var(--white)",
+              color: "#F5F0EB",
               fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase",
               fontFamily: "var(--font-barlow)", fontWeight: 700,
               textDecoration: "none",
-              clipPath: "polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%)",
+              borderRadius: "6px",
             }}
           >
             Hire Me
@@ -99,7 +144,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             style={{
               position: "fixed", inset: 0, zIndex: 99,
-              background: "rgba(14,12,11,0.97)",
+              background: "var(--black)",
               display: "flex", flexDirection: "column",
               alignItems: "center", justifyContent: "center", gap: "2.5rem",
             }}
