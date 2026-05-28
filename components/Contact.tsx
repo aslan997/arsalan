@@ -21,12 +21,12 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" ref={ref} style={{ padding: "120px 8vw 80px", background: "var(--black)", position: "relative", overflow: "hidden", transition: "background-color 0.3s ease" }}>
+    <section id="contact" ref={ref} style={{ padding: "var(--pad-v) var(--pad-h) 80px", background: "var(--black)", position: "relative", overflow: "hidden", transition: "background-color 0.3s ease" }}>
       {/* Background geometry */}
       <div style={{ position: "absolute", right: "-5%", bottom: "-10%", width: "500px", height: "500px", border: "1px solid var(--red-surface)", clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)", pointerEvents: "none" }} />
       <div style={{ position: "absolute", right: "2%", bottom: "-5%", width: "300px", height: "300px", border: "1px solid var(--red-border)", clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)", pointerEvents: "none" }} />
 
-      <div style={{ maxWidth: "1200px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "center" }}>
+      <div style={{ maxWidth: "1200px", display: "grid", gridTemplateColumns: "var(--grid-halves)", gap: "var(--gap-contact)", alignItems: "center" }}>
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -121,7 +121,7 @@ export default function Contact() {
       </div>
 
       {/* Footer */}
-      <div style={{ marginTop: "6rem", paddingTop: "2rem", borderTop: "1px solid var(--divider-color)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div className="contact-footer">
         <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <div style={{ width: "20px", height: "20px", background: "var(--red)", clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)" }} />
           <span style={{ fontSize: "12px", letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "var(--font-barlow)", fontWeight: 700, color: "var(--gray-mid)" }}>Muhammad Arsalan Ishaq</span>

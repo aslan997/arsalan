@@ -87,7 +87,7 @@ export default function Experience() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="experience" ref={ref} style={{ padding: "120px 8vw", background: "var(--black)", position: "relative", transition: "background-color 0.3s ease" }}>
+    <section id="experience" ref={ref} style={{ padding: "var(--pad-v) var(--pad-h)", background: "var(--black)", position: "relative", transition: "background-color 0.3s ease" }}>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -102,32 +102,26 @@ export default function Experience() {
         </h2>
       </motion.div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "300px 1fr", gap: "3rem", maxWidth: "1200px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "var(--grid-exp)", gap: "3rem", maxWidth: "1200px" }}>
         {/* Tabs */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
           transition={{ duration: 0.7 }}
-          style={{ position: "relative" }}
+          className="exp-tabs-container"
         >
-          <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: "2px", background: "var(--divider-color)" }} />
+          <div className="exp-track-line" />
           <motion.div
+            className="exp-spring-bar"
             animate={{ y: active * 90 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            style={{ position: "absolute", left: 0, width: "2px", height: "70px", background: "var(--red)", zIndex: 2 }}
           />
           {experiences.map((exp, i) => (
             <button
               key={exp.company}
               type="button"
               onClick={() => setActive(i)}
-              style={{
-                display: "block", width: "100%", textAlign: "left",
-                background: "none", border: "none", cursor: "none",
-                padding: "1.25rem 1.5rem",
-                marginBottom: "0.5rem",
-                transition: "all 0.2s",
-              }}
+              className={`exp-tab-btn${active === i ? " active" : ""}`}
             >
               <div style={{ fontSize: "15px", fontFamily: "var(--font-barlow)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: active === i ? "var(--white)" : "var(--gray-mid)", marginBottom: "4px", transition: "color 0.2s" }}>{exp.company}</div>
               <div style={{ fontSize: "11px", color: active === i ? "var(--red)" : "var(--gray-dark)", fontFamily: "var(--font-dm-mono)", transition: "color 0.2s" }}>{exp.period}</div>

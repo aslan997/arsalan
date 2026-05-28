@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, Menu, X } from "lucide-react";
 
 const links = ["About", "Skills", "Experience", "Projects", "Contact"];
 
@@ -14,10 +14,8 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll);
-
     const saved = localStorage.getItem("theme") as "dark" | "light" | null;
     if (saved) setTheme(saved);
-
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -32,6 +30,41 @@ export default function Navbar() {
     const el = document.getElementById(id.toLowerCase());
     if (el) { el.scrollIntoView({ behavior: "smooth" }); setMenuOpen(false); setActive(id); }
   };
+
+  const ThemeBtn = () => (
+    <motion.button
+      onClick={toggleTheme}
+      whileHover={{ scale: 1.08 }}
+      whileTap={{ scale: 0.92 }}
+      aria-label="Toggle theme"
+      type="button"
+      style={{
+        background: "var(--card-bg)",
+        backdropFilter: "blur(var(--card-backdrop))",
+        border: "1px solid var(--card-border)",
+        borderRadius: "8px",
+        boxShadow: "var(--card-shadow)",
+        padding: "7px 9px",
+        cursor: "none",
+        color: "var(--gray-light)",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        transition: "background 0.25s, border-color 0.25s",
+      }}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={theme}
+          initial={{ opacity: 0, rotate: -30, scale: 0.7 }}
+          animate={{ opacity: 1, rotate: 0, scale: 1 }}
+          exit={{ opacity: 0, rotate: 30, scale: 0.7 }}
+          transition={{ duration: 0.2 }}
+          style={{ display: "flex" }}
+        >
+          {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
+  );
 
   return (
     <>
@@ -50,6 +83,7 @@ export default function Navbar() {
           height: "64px",
         }}
       >
+        {/* Logo */}
         <motion.div
           whileHover={{ scale: 1.02 }}
           style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }}
@@ -65,10 +99,12 @@ export default function Navbar() {
           </span>
         </motion.div>
 
-        <div style={{ display: "flex", gap: "1.75rem", alignItems: "center" }}>
+        {/* Desktop nav */}
+        <div className="nav-desktop">
           {links.map((link) => (
             <motion.button
               key={link}
+              type="button"
               onClick={() => scrollTo(link)}
               whileHover={{ y: -1 }}
               style={{
@@ -84,39 +120,7 @@ export default function Navbar() {
               {link}
             </motion.button>
           ))}
-
-          <motion.button
-            onClick={toggleTheme}
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.92 }}
-            aria-label="Toggle theme"
-            style={{
-              background: "var(--card-bg)",
-              backdropFilter: "blur(var(--card-backdrop))",
-              border: "1px solid var(--card-border)",
-              borderRadius: "8px",
-              boxShadow: "var(--card-shadow)",
-              padding: "7px 9px",
-              cursor: "none",
-              color: "var(--gray-light)",
-              display: "flex", alignItems: "center", justifyContent: "center",
-              transition: "background 0.25s, border-color 0.25s",
-            }}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={theme}
-                initial={{ opacity: 0, rotate: -30, scale: 0.7 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 30, scale: 0.7 }}
-                transition={{ duration: 0.2 }}
-                style={{ display: "flex" }}
-              >
-                {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
-              </motion.span>
-            </AnimatePresence>
-          </motion.button>
-
+          <ThemeBtn />
           <motion.a
             href="mailto:aslanisaq997@gmail.com"
             whileHover={{ scale: 1.04 }}
@@ -134,8 +138,22 @@ export default function Navbar() {
             Hire Me
           </motion.a>
         </div>
+
+        {/* Mobile right cluster: theme + hamburger */}
+        <div className="nav-mobile">
+          <ThemeBtn />
+          <button
+            type="button"
+            className="nav-hamburger"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </motion.nav>
 
+      {/* Full-screen mobile menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -146,19 +164,21 @@ export default function Navbar() {
               position: "fixed", inset: 0, zIndex: 99,
               background: "var(--black)",
               display: "flex", flexDirection: "column",
-              alignItems: "center", justifyContent: "center", gap: "2.5rem",
+              alignItems: "center", justifyContent: "center", gap: "2rem",
             }}
           >
             {links.map((link, i) => (
               <motion.button
                 key={link}
+                type="button"
                 initial={{ opacity: 0, x: -40 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.07 }}
                 onClick={() => scrollTo(link)}
                 style={{
                   background: "none", border: "none", cursor: "none",
-                  fontSize: "48px", fontFamily: "var(--font-barlow)", fontWeight: 700,
+                  fontSize: "clamp(36px, 10vw, 56px)",
+                  fontFamily: "var(--font-barlow)", fontWeight: 700,
                   textTransform: "uppercase", letterSpacing: "0.05em",
                   color: "var(--white)",
                 }}
@@ -166,6 +186,23 @@ export default function Navbar() {
                 {link}
               </motion.button>
             ))}
+            <motion.a
+              href="mailto:aslanisaq997@gmail.com"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              style={{
+                marginTop: "1rem",
+                padding: "12px 32px",
+                background: "var(--red)",
+                color: "#F5F0EB",
+                fontSize: "12px", letterSpacing: "0.2em", textTransform: "uppercase",
+                fontFamily: "var(--font-barlow)", fontWeight: 700,
+                textDecoration: "none", borderRadius: "8px",
+              }}
+            >
+              Hire Me
+            </motion.a>
           </motion.div>
         )}
       </AnimatePresence>

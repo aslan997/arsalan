@@ -158,3 +158,175 @@ h1, h2, h3, h4 {
 .card-surface {
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
+
+/* =====================================================
+   RESPONSIVE LAYOUT — CSS CUSTOM PROPERTIES
+   Referenced in component inline styles via var().
+   Media queries here flip the values; inline styles
+   inherit the change automatically.
+   ===================================================== */
+:root {
+  --grid-halves: 1fr 1fr;
+  --grid-thirds: repeat(3, 1fr);
+  --grid-quarters: repeat(4, 1fr);
+  --grid-exp: 280px 1fr;
+  --gap-halves: 80px;
+  --gap-contact: 80px;
+  --pad-v: 120px;
+  --pad-h: 8vw;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --grid-quarters: repeat(2, 1fr);
+    --gap-halves: 56px;
+    --gap-contact: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --grid-halves: 1fr;
+    --grid-quarters: 1fr 1fr;
+    --grid-exp: 1fr;
+    --gap-halves: 40px;
+    --gap-contact: 40px;
+    --pad-v: 80px;
+    --pad-h: 6vw;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --grid-quarters: 1fr;
+    --pad-v: 64px;
+    --pad-h: 5vw;
+  }
+}
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.nav-desktop {
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+/* Right cluster shown only on mobile (theme + hamburger) */
+.nav-mobile {
+  display: none;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.nav-hamburger {
+  background: none;
+  border: none;
+  cursor: none;
+  color: var(--white);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.nav-hamburger:hover { background: var(--card-bg); }
+
+@media (max-width: 768px) {
+  .nav-desktop { display: none; }
+  .nav-mobile  { display: flex; }
+}
+
+/* =====================================================
+   HERO
+   ===================================================== */
+.hero-accent { display: block; }
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 540px) {
+  .hero-accent { display: none; }
+  .hero-buttons { flex-direction: column; align-items: flex-start; }
+  .hero-buttons > * { width: 100%; justify-content: center; }
+}
+
+/* =====================================================
+   EXPERIENCE TABS
+   ===================================================== */
+.exp-tabs-container { position: relative; }
+
+.exp-track-line {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--divider-color);
+}
+
+.exp-spring-bar {
+  position: absolute;
+  left: 0;
+  width: 2px;
+  height: 70px;
+  background: var(--red);
+  z-index: 2;
+}
+
+.exp-tab-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: none;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.5rem;
+  transition: all 0.2s;
+}
+
+@media (max-width: 768px) {
+  .exp-tabs-container {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    border-bottom: 1px solid var(--divider-color);
+    margin-bottom: 1.5rem;
+    padding-bottom: 2px;
+    position: static;
+  }
+  .exp-tabs-container::-webkit-scrollbar { display: none; }
+  .exp-track-line  { display: none; }
+  .exp-spring-bar  { display: none; }
+  .exp-tab-btn {
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    flex-shrink: 0;
+    margin-bottom: 0;
+    padding: 0.75rem 1.25rem;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+  }
+  .exp-tab-btn.active { border-bottom-color: var(--red); }
+}
+
+/* =====================================================
+   CONTACT FOOTER
+   ===================================================== */
+.contact-footer {
+  margin-top: 6rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--divider-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}

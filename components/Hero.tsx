@@ -63,8 +63,8 @@ export default function Hero() {
     <section id="hero" style={{ position: "relative", height: "100vh", display: "flex", alignItems: "center", overflow: "hidden", background: "var(--black)" }}>
       <GridCanvas />
 
-      {/* Right accent geometry */}
-      <div style={{ position: "absolute", top: 0, right: 0, width: "40vw", height: "100%", zIndex: 2 }}>
+      {/* Right accent geometry — hidden on small screens via .hero-accent */}
+      <div className="hero-accent" style={{ position: "absolute", top: 0, right: 0, width: "40vw", height: "100%", zIndex: 2 }}>
         <div style={{
           position: "absolute", top: 0, right: 0, width: "100%", height: "100%",
           background: "linear-gradient(135deg, transparent 40%, rgba(232,33,10,0.06) 100%)",
@@ -115,7 +115,7 @@ export default function Hero() {
             Specialized in real-time features, SSR/SSG, and pixel-perfect UI experiences.
           </motion.p>
 
-          <motion.div variants={item} style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+          <motion.div variants={item} className="hero-buttons">
             <motion.button
               whileHover={{ scale: 1.03, x: 4 }}
               whileTap={{ scale: 0.97 }}

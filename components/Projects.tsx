@@ -98,7 +98,7 @@ export default function Projects() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="projects" ref={ref} style={{ padding: "120px 8vw", background: "var(--section-alt)", position: "relative", transition: "background-color 0.3s ease" }}>
+    <section id="projects" ref={ref} style={{ padding: "var(--pad-v) var(--pad-h)", background: "var(--section-alt)", position: "relative", transition: "background-color 0.3s ease" }}>
       <div className="section-divider" style={{ position: "absolute", top: 0, left: 0, right: 0 }} />
 
       <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} style={{ marginBottom: "4rem" }}>
@@ -111,7 +111,7 @@ export default function Projects() {
         </h2>
       </motion.div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "1.5rem", maxWidth: "1200px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "var(--grid-halves)", gap: "1.5rem", maxWidth: "1200px" }}>
         {projects.map((p, i) => <ProjectCard key={p.id} project={p} index={i} inView={inView} />)}
       </div>
 

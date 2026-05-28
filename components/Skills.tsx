@@ -67,7 +67,7 @@ export default function Skills() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="skills" ref={ref} style={{ padding: "120px 8vw", background: "var(--section-alt)", position: "relative", transition: "background-color 0.3s ease" }}>
+    <section id="skills" ref={ref} style={{ padding: "var(--pad-v) var(--pad-h)", background: "var(--section-alt)", position: "relative", transition: "background-color 0.3s ease" }}>
       <div className="section-divider" style={{ position: "absolute", top: 0, left: 0, right: 0 }} />
 
       <motion.div
@@ -85,7 +85,7 @@ export default function Skills() {
         </h2>
       </motion.div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "2.5rem", maxWidth: "1200px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "var(--grid-quarters)", gap: "2.5rem", maxWidth: "1200px" }}>
         {skillGroups.map((group, gi) => (
           <motion.div
             key={group.category}

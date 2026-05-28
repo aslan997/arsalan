@@ -14,10 +14,10 @@ export default function About() {
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" ref={ref} style={{ padding: "120px 8vw", position: "relative", background: "var(--black)", transition: "background-color 0.3s ease" }}>
+    <section id="about" ref={ref} style={{ padding: "var(--pad-v) var(--pad-h)", position: "relative", background: "var(--black)", transition: "background-color 0.3s ease" }}>
       <div style={{ position: "absolute", left: 0, top: "50%", width: "3px", height: "40%", background: "var(--red)", transform: "translateY(-50%)", opacity: 0.6 }} />
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "80px", alignItems: "center", maxWidth: "1200px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "var(--grid-halves)", gap: "var(--gap-halves)", alignItems: "center", maxWidth: "1200px" }}>
         {/* Left: text */}
         <motion.div
           initial={{ opacity: 0, x: -60 }}
@@ -42,7 +42,7 @@ export default function About() {
             From real-time WebSocket dashboards to SSR-optimized storefronts, I bring a deep technical toolkit paired with genuine product intuition. Every line of code I write prioritizes user experience.
           </p>
 
-          <div style={{ marginTop: "2.5rem", display: "flex", gap: "1rem" }}>
+          <div style={{ marginTop: "2.5rem", display: "flex", gap: "1rem", flexWrap: "wrap" }}>
             <div style={{ padding: "12px 24px", border: "1px solid var(--red-border-strong)", borderRadius: "8px", background: "var(--card-bg)", backdropFilter: "blur(var(--card-backdrop))", boxShadow: "var(--card-shadow)" }}>
               <div style={{ fontSize: "10px", letterSpacing: "0.2em", color: "var(--gray-mid)", textTransform: "uppercase", fontFamily: "var(--font-dm-mono)" }}>Location</div>
               <div style={{ fontSize: "14px", fontWeight: 500, marginTop: "4px", color: "var(--white)" }}>Rawalpindi, Pakistan</div>
